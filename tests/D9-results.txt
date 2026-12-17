@@ -1,0 +1,33 @@
+PASS: raw entry 0x88000000 -> kernel_entry 0x881d7808 -> start_kernel 0x882866a4
+Stack 0x8820bf18, initial thread 0x8820a000, BSS span 170024 bytes
+Stopped before executing start_kernel. Two CP0 Status instructions omitted in simulation.
+PASS: kernel profile 0x50535000 Sony PSP-1000 (01g)
+PASS: kernel profile 0x50535001 Sony PSP-2000 (02g)
+PASS: kernel profile 0x50535002 Sony PSP-3000 (03g)
+PASS: kernel profile 0x50535003 Sony PSP-3000 (04g)
+PASS: kernel profile 0x50535004 Sony PSP Go N1000 (05g)
+PASS: kernel profile 0x50535084 Sony PSP Go N1000 (05g)
+PASS: kernel profile 0x50535006 Sony PSP-3000 (07g)
+PASS: kernel profile 0x50535008 Sony PSP-3000 (09g)
+PASS: kernel profile 0x5053500a Sony PSP Street E1000 (11g)
+PASS: Allegrex trap_init through check_wait to allocation [1, 2]
+PASS: nine trap markers with synthetic allocation and CP0 setup omitted
+PASS: isolated CPU probe with synthetic PRId, Allegrex name and two 16 KiB cache descriptors
+PASS: isolated framebuffer glyph in simulated VRAM
+PASS: clear_page and copy_page on a patterned 4 KiB page
+PASS: linked initramfs contents, tty, input and bFLT symbols
+PASS: diagnostic display and permanent aligned vector
+PASS: 32 synthetic Cause values routed through the linked vector
+0x881d7808 025e070a00000000
+PASS: copy, marker, arguments, entry branch
+PASS synthetic PID 1 exec
+PASS synthetic PID 1 execfail
+PASS synthetic PID 1 exit
+PASS synthetic PID 1 signal
+PASS synthetic PID 1 forkfail
+PASS: native save commands, mount cleanup, syncfs, busy unmount, shutdown order, no save, error stops
+exec b'/bin/echo'
+['/bin/msh', '-i'] 0x8c6f254 [4054, 4054, 4090, 4090, 4090, 4006, 4006, 4006, 4006, 4006, 4006, 4006, 4006, 4006, 4006, 4020, 4049, 4054, 4054, 4054, 4004, 4004, 4004, 4004, 4194, 4194, 4194, 4194] b"\n\nBusyBox v1.7.0 (2008-02-01 16:57:07 HKT) built-in shell (msh)\nEnter 'help' for a list of built-in commands.\n\n:/> \nhello"
+['echo', 'hello'] 0x906f2cc [4054, 4054, 4004, 4001] b'hello\n'
+PASS: NOP and key packets, 16384 masks, FIFO, timeout, length, checksum, busy, cleanup
+PASS: model whitelist, invalid tags, Go M2, ef0 and unknown paths

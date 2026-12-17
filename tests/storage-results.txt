@@ -1,0 +1,22 @@
+FAT16 base=0 sectors=65536 save=0 status=-2
+FAT16 base=0 sectors=65536 save=165 status=0
+Verified writes: 4
+PASS: reopened NOTE.TXT, both filesystems clean, all exterior bytes unchanged
+FAT16 base=0 sectors=65536 save=165 status=0
+FAT16 base=0 sectors=65536 save=165 status=0
+FAT16 base=0 sectors=65536 save=0 status=-22
+FAT16 base=0 sectors=65536 save=0 status=-22
+FAT16 base=0 sectors=65536 save=0 status=-5
+FAT16 base=0 sectors=65536 save=0 status=-22
+PASS: missing file, bad markers, conflicting and noncontiguous FAT chains, marker change and read-back error
+FAT32 base=2048 sectors=98304 save=0 status=-2
+FAT32 base=2048 sectors=98304 save=3594 status=0
+Verified writes: 4
+PASS: reopened NOTE.TXT, both filesystems clean, all exterior bytes unchanged
+FAT32 base=2048 sectors=98304 save=3594 status=0
+FAT32 base=2048 sectors=98304 save=3594 status=0
+FAT32 base=2048 sectors=98304 save=0 status=-22
+FAT32 base=2048 sectors=98304 save=0 status=-22
+FAT32 base=2048 sectors=98304 save=0 status=-5
+FAT32 base=2048 sectors=98304 save=0 status=-22
+PASS: missing file, bad markers, conflicting and noncontiguous FAT chains, marker change and read-back error

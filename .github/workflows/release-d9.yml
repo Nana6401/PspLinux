@@ -1,0 +1,28 @@
+name: Publish PspLinux D9
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-d9.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Nana6401/PspLinux' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and collect pinned source
+        run: |
+          sha256sum -c dist/SHA256SUMS
+          unzip -t dist/PspLinux-D9.zip
+          sh sources.sh
+          tar -cf PspLinux-D9-upstream.tar upstream
+          sha256sum dist/PspLinux-D9.zip PspLinux-D9-upstream.tar | sed 's|  dist/|  |' > SHA256SUMS
+      - name: Publish project prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create D9 --target "$GITHUB_SHA" --prerelease --title "PspLinux D9 - Native Linux for PSP" --notes-file RELEASE.md dist/PspLinux-D9.zip PspLinux-D9-upstream.tar SHA256SUMS
