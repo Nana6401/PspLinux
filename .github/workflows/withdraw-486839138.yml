@@ -1,0 +1,19 @@
+name: Withdraw original D9 release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/withdraw-486839138.yml]
+permissions:
+  contents: write
+jobs:
+  withdraw:
+    if: github.repository == 'Nana6401/PspLinux' && github.event.before == '9cf21b275bf1ee2544c83ea157105bfb45931757'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove only release 486839138, preserving the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint=repos/Nana6401/PspLinux/releases/486839138
+          test "$(gh api "$endpoint" --jq .tag_name)" = D9
+          gh api --method DELETE "$endpoint"
